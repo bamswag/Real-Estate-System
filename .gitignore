@@ -1,0 +1,12 @@
+.venv/
+.idea/
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.sqlite3
+*.log
