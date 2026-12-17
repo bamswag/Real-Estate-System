@@ -1,6 +1,279 @@
 # Tenancy database
 
-> Draft design: field-level PostgreSQL/Django types, nullability, defaults, constraints, indexes and ERDs require completion and validation. Nothing has been implemented.
+
+## Proposed field-level data dictionary
+
+This is an implementation design, not an existing schema. All tables are owned by tenancy. Unless shown nullable, columns are NOT NULL; no database default is assumed except those listed below. FK deletion is RESTRICT/PROTECT unless noted. Local history and issued records are retained; lawful retention/deletion policies remain to be established. Text fields are limited as indicated; JSONB is not authoritative for financial amounts. All tables have UUID `id` primary key (Django UUIDField, generated application-side) and `created_at` timestamptz (DateTimeField, application creation time); explicit source IDs below are unique alternate keys, not cross-database foreign keys. Sensitive classification: personal names/contact, email, document metadata and rendered content are confidential; credentials, token hashes and identity numbers are restricted; financial values and audit metadata are confidential. Internal event payloads are data-minimised.
+
+### `properties`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| name | varchar(255) / CharField | No | No default |
+| address | varchar(255) / CharField | No | No default |
+| city | varchar(255) / CharField | No | No default |
+| country | varchar(255) / CharField | No | No default |
+| description | text / TextField | Yes | No default |
+
+### `property_facilities`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| property_id | uuid / ForeignKey | No | Local FK → properties.id; PROTECT |
+| name | varchar(255) / CharField | No | No default |
+| description | text / TextField | Yes | No default |
+
+### `apartments`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| property_id | uuid / ForeignKey | No | Local FK → properties.id; PROTECT |
+| reference | varchar(255) / CharField | No | No default |
+| apartment_type | varchar(255) / CharField | No | No default |
+| floor_description | varchar(255) / CharField | Yes | No default |
+| bedrooms | integer / IntegerField | Yes | No default |
+| bathrooms | integer / IntegerField | Yes | No default |
+| guest_toilets | integer / IntegerField | Yes | No default |
+| balconies | integer / IntegerField | Yes | No default |
+| terraces | integer / IntegerField | Yes | No default |
+| description | text / TextField | Yes | No default |
+
+### `apartment_equipment`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| apartment_id | uuid / ForeignKey | No | Local FK → apartments.id; PROTECT |
+| equipment_type | varchar(255) / CharField | No | No default |
+| quantity | integer / IntegerField | Yes | No default |
+| description | text / TextField | Yes | No default |
+
+### `apartment_rent_prices`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| apartment_id | uuid / ForeignKey | No | Local FK → apartments.id; PROTECT |
+| monthly_rent | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| effective_from | date / DateField | No | No default |
+| effective_until | date / DateField | Yes | No default |
+| recorded_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `tenants`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| full_name | varchar(255) / CharField | No | No default |
+| nationality | varchar(255) / CharField | No | No default |
+| national_id_number | text / TextField | No | No default |
+| national_id_issue_date | date / DateField | No | No default |
+| national_id_issue_place | varchar(255) / CharField | No | No default |
+| occupation | varchar(255) / CharField | No | No default |
+| phone_number | varchar(255) / CharField | No | No default |
+| email | varchar(255) / CharField | No | No default |
+| preferred_language | varchar(2) / CharField | No | Application default 'fr'; fr/en check |
+| archived_at | timestamptz / DateTimeField | Yes | No default |
+
+### `tenancies`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenant_id | uuid / ForeignKey | No | Local FK → tenants.id; PROTECT |
+| apartment_id | uuid / ForeignKey | No | Local FK → apartments.id; PROTECT |
+| start_date | date / DateField | No | No default |
+| actual_end_date | date / DateField | Yes | No default |
+| status | varchar(255) / CharField | No | No default |
+| occupancy_period | daterange / DateRangeField | Yes | Proposed persisted half-open commitment interval; null only before commitment |
+
+### `tenancy_terms`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancies.id; PROTECT |
+| start_date | date / DateField | No | No default |
+| end_date_exclusive | date / DateField | No | No default |
+| monthly_base_rent | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| monthly_communal_charge | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| required_security_deposit | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| initial_advance_months | integer / IntegerField | No | No default |
+| subsequent_payment_frequency | varchar(255) / CharField | No | No default |
+| contractual_rule_version | varchar(255) / CharField | No | No default |
+| source_contract_id | uuid / ForeignKey | Yes | Local FK → contracts.id; PROTECT |
+| governing_contract_version_id | uuid / ForeignKey | Yes | Local FK → contract_versions.id; PROTECT; required for a committed term once its governing version is known |
+
+### `contract_templates`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| template_family | varchar(255) / CharField | No | No default |
+| name | varchar(255) / CharField | No | No default |
+| language | varchar(2) / CharField | No | Application default 'fr'; fr/en check |
+| version | integer / IntegerField | No | No default |
+| document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+| approval_status | varchar(255) / CharField | No | No default |
+| approved_by | uuid / UUIDField | Yes | UUID reference; owner and validation in cross-service matrix |
+| approved_at | timestamptz / DateTimeField | Yes | No default |
+
+### `contracts`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_term_id | uuid / ForeignKey | No | Local FK → tenancy_terms.id; PROTECT |
+| contract_reference | varchar(255) / CharField | No | No default |
+| template_id | uuid / ForeignKey | Yes | Local FK → contract_templates.id; PROTECT |
+| status | varchar(255) / CharField | No | No default |
+| approved_by | uuid / UUIDField | Yes | UUID reference; owner and validation in cross-service matrix |
+| approved_at | timestamptz / DateTimeField | Yes | No default |
+
+### `contract_versions`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| contract_id | uuid / ForeignKey | No | Local FK → contracts.id; PROTECT |
+| version | integer / IntegerField | No | No default |
+| contractual_snapshot | jsonb / JSONField | No | No default |
+| generated_document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+| created_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `tenancy_lifecycle_events`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancies.id; PROTECT |
+| event_type | varchar(255) / CharField | No | No default |
+| effective_date | date / DateField | No | No default |
+| actor_id | uuid / UUIDField | Yes | UUID reference; owner and validation in cross-service matrix |
+| reason | text / TextField | Yes | No default |
+
+### `termination_notices`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancies.id; PROTECT |
+| notice_date | date / DateField | No | No default |
+| effective_date | date / DateField | No | No default |
+| delivered_by | varchar(255) / CharField | No | No default |
+| document_id | uuid / ForeignKey | Yes | Local FK → documents.id; PROTECT |
+| notes | text / TextField | Yes | No default |
+
+### `documents`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| storage_key | varchar(255) / CharField | No | No default |
+| original_filename | varchar(255) / CharField | No | No default |
+| mime_type | varchar(255) / CharField | No | No default |
+| file_size | bigint / BigIntegerField | No | No default |
+| sha256_hash | varchar(255) / CharField | No | No default |
+| document_type | varchar(255) / CharField | No | No default |
+| uploaded_by | uuid / UUIDField | Yes | UUID reference; owner and validation in cross-service matrix |
+
+### `signing_requests`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| contract_version_id | uuid / ForeignKey | No | Local FK → contract_versions.id; PROTECT |
+| signing_method | varchar(255) / CharField | No | No default |
+| status | varchar(255) / CharField | No | No default |
+| provider_reference | varchar(255) / CharField | Yes | No default |
+
+### `signing_participants`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| signing_request_id | uuid / ForeignKey | No | Local FK → signing_requests.id; PROTECT |
+| participant_role | varchar(255) / CharField | No | No default |
+| participant_reference | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| status | varchar(255) / CharField | No | No default |
+| signed_at | timestamptz / DateTimeField | Yes | No default |
+
+### `signature_upload_tokens`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| participant_id | uuid / ForeignKey | No | Local FK → signing_participants.id; PROTECT |
+| token_hash | varchar(255) / CharField | No | No default |
+| expires_at | timestamptz / DateTimeField | No | No default |
+| used_at | timestamptz / DateTimeField | Yes | No default |
+| revoked_at | timestamptz / DateTimeField | Yes | No default |
+
+### `signature_uploads`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| participant_id | uuid / ForeignKey | No | Local FK → signing_participants.id; PROTECT |
+| document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+| review_status | varchar(255) / CharField | No | No default |
+| uploaded_at | timestamptz / DateTimeField | No | No default |
+
+### `signature_verifications`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| upload_id | uuid / ForeignKey | No | Local FK → signature_uploads.id; PROTECT |
+| verified_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| decision | varchar(255) / CharField | No | No default |
+| comments | text / TextField | Yes | No default |
+| reviewed_at | timestamptz / DateTimeField | No | No default |
+
+### `signing_events`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| signing_request_id | uuid / ForeignKey | No | Local FK → signing_requests.id; PROTECT |
+| event_type | varchar(255) / CharField | No | No default |
+| provider_event_id | varchar(255) / CharField | Yes | No default |
+| occurred_at | timestamptz / DateTimeField | No | No default |
+
+### Integrity, indexes and lifecycle
+
+Every local FK represents many child rows to one parent; a nullable FK makes the parent association optional. Index foreign keys and choose composite indexes described in the constraints below; avoid duplicating unique-index coverage. No cross-service UUID is a physical foreign key. Application services enforce permissions and history retention; do not cascade-delete financial, contract or audit history.
+
+- Unique (property_id, reference), (template_family, language, version), contract_reference, (contract_id, version), storage_key and token_hash; provider event IDs unique when present per provider/request. Checks: nonnegative counts/amounts and size; end > start for half-open term and price ranges; expiry > creation.
+- Proposed PostgreSQL `btree_gist` exclusions for price ranges per apartment and contractual ranges per tenancy. For occupancy use `occupancy_period` [start, end), with an unbounded end for ongoing occupancy, enforced for approved/reserved, active and ended commitments while excluding drafts/cancelled commitments. A check requires a nonempty lower-inclusive, upper-exclusive range for committed states; exact state mapping and end-date derivation remain pending. Keep an ended commitment's actual end exclusive and reconcile date semantics before implementation. Concurrent transactions must be tested. Commitments made before actual end must not retroactively erase history.
+- Index tenancy (apartment_id, status, start_date), tenant and name search, contract and signing status, and date ranges. Preserve snapshots and document hashes. Hash single-use tokens; permit resubmission with a freshly issued expiring token after rejection, revoking or consuming prior tokens; review verifies page and landlord signature independently.
+- Terms retain their governing contract version even on renewal without a new signed contract. The optional link accommodates drafts and historical imports; commitment requires a verified governing version or an explicitly recorded historical exception. Historical payment arrangements are represented by the versioned structured schedules in Finance, not replaced by current rules.
+
+Acceptance scenarios: [database tests 1–7, 12, 27–29, 35–36](../DATABASE.md#database-acceptance-tests), particularly concurrent occupancy rejection, version preservation and token resubmission. The [tenancy ERD](ERD.md#tenancy-database) shows local FKs; the governing contract and term links form a nullable cycle resolved in staged writes.
+> Design specification: implementation choices are proposed unless explicitly identified as approved. No schema has been deployed. Refer to the [ERD reference](ERD.md) and [database overview](../DATABASE.md).
 
 ## Property and Tenancy database
 
@@ -135,7 +408,7 @@ Do not require copies of identity cards.
 
 Do not assume that tenant email addresses must be globally unique, since different tenants may legitimately share contact details.
 
-Define an appropriate encryption and access-control approach for sensitive identity information.
+Restrict access to identity information and encrypt sensitive fields; the encryption and key-management implementation remains a security design decision.
 
 The exact encryption and key-management implementation remains a security design decision.
 
@@ -300,7 +573,7 @@ Use PostgreSQL date ranges and exclusion constraints where appropriate.
 
 Document the proposed use of the btree_gist extension for combining apartment identifiers with date range exclusion constraints.
 
-Define which tenancy states participate in occupancy conflict detection.
+The proposed occupancy-state predicate and its remaining open mapping are described in the integrity section above.
 
 Do not treat ordinary unapproved drafts as occupied apartments.
 

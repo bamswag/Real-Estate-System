@@ -6,7 +6,7 @@ Requirements gathering and architectural planning. This private project is being
 
 ## Table of contents
 
-The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md) and [architecture decisions](docs/DECISIONS.md) are the project design baselines. The [database specification](docs/DATABASE.md) is a work in progress.
+The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md), [architecture decisions](docs/DECISIONS.md) and [database specification](docs/DATABASE.md) are the project design baselines. The database design is proposed and has not been implemented.
 
 - [Project overview](#project-overview)
 - [Property information](#property-information)
@@ -1241,7 +1241,7 @@ Document the following proposed development phases.
 
 - Finalise README.
 - Software Requirements Specification completed: [SRS v1.0](docs/SRS.md).
-- Microservices architecture and decision records completed. Next: service-specific database design and ERDs, followed by API specification.
+- Architecture and database design documentation completed. Next: API specification and inter-service interface design.
 - Confirm unresolved business rules.
 - Design service-specific database schemas and ERDs.
 - Define API specification.

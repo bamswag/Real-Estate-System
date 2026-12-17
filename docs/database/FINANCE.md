@@ -1,6 +1,379 @@
 # Finance database
 
-> Draft design: field-level PostgreSQL/Django types, nullability, defaults, constraints, indexes and ERDs require completion and validation. Nothing has been implemented.
+
+## Proposed field-level data dictionary
+
+This is an implementation design, not an existing schema. All tables are owned by finance. Unless shown nullable, columns are NOT NULL; no database default is assumed except those listed below. FK deletion is RESTRICT/PROTECT unless noted. Local history and issued records are retained; lawful retention/deletion policies remain to be established. Text fields are limited as indicated; JSONB is not authoritative for financial amounts. All tables have UUID `id` primary key (Django UUIDField, generated application-side) and `created_at` timestamptz (DateTimeField, application creation time); explicit source IDs below are unique alternate keys, not cross-database foreign keys. Sensitive classification: personal names/contact, email, document metadata and rendered content are confidential; credentials, token hashes and identity numbers are restricted; financial values and audit metadata are confidential. Internal event payloads are data-minimised.
+
+### `property_references`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| property_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| source_version | bigint / BigIntegerField | No | No default |
+| updated_at | timestamptz / DateTimeField | No | No default |
+
+### `apartment_references`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| apartment_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| property_id | uuid / ForeignKey | No | Local FK → property_references.property_id; PROTECT |
+| reference | varchar(255) / CharField | No | No default |
+| source_version | bigint / BigIntegerField | No | No default |
+| updated_at | timestamptz / DateTimeField | No | No default |
+
+### `tenant_references`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenant_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| display_name | varchar(255) / CharField | No | No default |
+| preferred_language | varchar(2) / CharField | No | Application default 'fr'; fr/en check |
+| source_version | bigint / BigIntegerField | No | No default |
+| updated_at | timestamptz / DateTimeField | No | No default |
+
+### `tenancy_references`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| tenant_id | uuid / ForeignKey | No | Local FK → tenant_references.tenant_id; PROTECT |
+| apartment_id | uuid / ForeignKey | No | Local FK → apartment_references.apartment_id; PROTECT |
+| property_id | uuid / ForeignKey | No | Local FK → property_references.property_id; PROTECT |
+| tenancy_status | varchar(255) / CharField | No | No default |
+| source_version | bigint / BigIntegerField | No | No default |
+| updated_at | timestamptz / DateTimeField | No | No default |
+
+### `tenancy_term_references`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| term_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| period_start | date / DateField | No | No default |
+| period_end_exclusive | date / DateField | No | No default |
+| contractual_payment_terms | jsonb / JSONField | No | No default |
+| source_version | bigint / BigIntegerField | No | No default |
+| updated_at | timestamptz / DateTimeField | No | No default |
+
+### `billing_schedules`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| tenancy_term_id | uuid / ForeignKey | Yes | Local FK → tenancy_term_references.term_id; PROTECT |
+| payment_category | varchar(255) / CharField | No | No default |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| frequency | varchar(255) / CharField | No | No default |
+| start_date | date / DateField | No | No default |
+| end_date_exclusive | date / DateField | Yes | No default |
+| status | varchar(255) / CharField | No | No default |
+
+### `payment_obligations`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| schedule_id | uuid / ForeignKey | Yes | Local FK → billing_schedules.id; PROTECT |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| tenancy_term_id | uuid / ForeignKey | Yes | Local FK → tenancy_term_references.term_id; PROTECT |
+| category | varchar(255) / CharField | No | No default |
+| amount_due | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| billing_date | date / DateField | No | No default |
+| due_date | date / DateField | No | No default |
+| period_start | date / DateField | Yes | No default |
+| period_end_exclusive | date / DateField | Yes | No default |
+| source_type | varchar(255) / CharField | No | No default |
+| generation_key | varchar(255) / CharField | No | No default |
+
+### `obligation_adjustments`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| obligation_id | uuid / ForeignKey | No | Local FK → payment_obligations.id; PROTECT |
+| adjustment_amount | bigint / BigIntegerField | No | No default; signed amount |
+| adjustment_type | varchar(255) / CharField | No | No default |
+| reason | text / TextField | No | No default |
+| approved_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `payment_methods`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| name | varchar(255) / CharField | No | No default |
+| is_active | boolean / BooleanField | No | Application default true |
+
+### `payments`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| payment_reference | varchar(255) / CharField | No | No default |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| amount_received | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| payment_date | date / DateField | No | No default |
+| recorded_at | timestamptz / DateTimeField | No | No default |
+| payment_method_id | uuid / ForeignKey | No | Local FK → payment_methods.id; PROTECT |
+| external_transaction_reference | varchar(255) / CharField | Yes | No default |
+| status | varchar(255) / CharField | No | No default |
+| recorded_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| confirmed_by | uuid / UUIDField | Yes | UUID reference; owner and validation in cross-service matrix |
+| confirmed_at | timestamptz / DateTimeField | Yes | No default |
+| source_type | varchar(255) / CharField | No | No default |
+| notes | text / TextField | Yes | No default |
+
+### `payment_allocations`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| payment_id | uuid / ForeignKey | No | Local FK → payments.id; PROTECT |
+| obligation_id | uuid / ForeignKey | No | Local FK → payment_obligations.id; PROTECT |
+| allocated_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| allocated_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `payment_reversals`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| payment_id | uuid / ForeignKey | No | Local FK → payments.id; PROTECT |
+| reversal_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| reason | text / TextField | No | No default |
+| reversed_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| reversed_at | timestamptz / DateTimeField | No | No default |
+
+### `allocation_reversals`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| allocation_id | uuid / ForeignKey | No | Local FK → payment_allocations.id; PROTECT |
+| reversal_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| reason | text / TextField | No | No default |
+| reversed_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| reversed_at | timestamptz / DateTimeField | No | No default |
+
+### `security_deposits`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| obligation_id | uuid / ForeignKey | No | Local FK → payment_obligations.id; PROTECT |
+| required_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| status | varchar(255) / CharField | No | No default |
+
+### `deposit_transactions`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| deposit_id | uuid / ForeignKey | No | Local FK → security_deposits.id; PROTECT |
+| source_allocation_id | uuid / ForeignKey | Yes | Local FK → payment_allocations.id; PROTECT |
+| transaction_type | varchar(255) / CharField | No | No default |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| reason | text / TextField | Yes | No default |
+| transaction_date | date / DateField | No | No default |
+| recorded_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+| reverses_id | uuid / ForeignKey | Yes | Local FK → deposit_transactions.id; PROTECT |
+
+### `deposit_documents`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| deposit_transaction_id | uuid / ForeignKey | No | Local FK → deposit_transactions.id; PROTECT |
+| document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+
+### `expense_categories`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| name | varchar(255) / CharField | No | No default |
+| description | text / TextField | Yes | No default |
+
+### `expenses`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| property_id | uuid / ForeignKey | No | Local FK → property_references.property_id; PROTECT |
+| apartment_id | uuid / ForeignKey | Yes | Local FK → apartment_references.apartment_id; PROTECT |
+| category_id | uuid / ForeignKey | No | Local FK → expense_categories.id; PROTECT |
+| description | text / TextField | No | No default |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| expense_date | date / DateField | No | No default |
+| supplier | varchar(255) / CharField | Yes | No default |
+| allocation_type | varchar(255) / CharField | No | No default |
+
+### `expense_payments`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| expense_id | uuid / ForeignKey | No | Local FK → expenses.id; PROTECT |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| payment_date | date / DateField | No | No default |
+| payment_method_id | uuid / ForeignKey | No | Local FK → payment_methods.id; PROTECT |
+
+### `expense_allocations`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| expense_id | uuid / ForeignKey | No | Local FK → expenses.id; PROTECT |
+| apartment_id | uuid / ForeignKey | No | Local FK → apartment_references.apartment_id; PROTECT |
+| allocated_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+
+### `recurring_expense_budgets`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| category_id | uuid / ForeignKey | No | Local FK → expense_categories.id; PROTECT |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| frequency | varchar(255) / CharField | No | No default |
+| effective_from | date / DateField | No | No default |
+| effective_until | date / DateField | Yes | No default |
+
+### `expense_documents`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| expense_id | uuid / ForeignKey | No | Local FK → expenses.id; PROTECT |
+| document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+
+### `expense_adjustments`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| expense_id | uuid / ForeignKey | No | Local FK → expenses.id; PROTECT |
+| amount | bigint / BigIntegerField | No | No default; signed amount |
+| reason | text / TextField | No | No default |
+| actor_id | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `documents`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| storage_key | varchar(255) / CharField | No | No default |
+| original_filename | varchar(255) / CharField | No | No default |
+| mime_type | varchar(255) / CharField | No | No default |
+| file_size | bigint / BigIntegerField | No | No default |
+| sha256_hash | varchar(255) / CharField | No | No default |
+
+### `receipts`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| payment_id | uuid / ForeignKey | No | Local FK → payments.id; PROTECT |
+| receipt_number | varchar(255) / CharField | No | No default |
+| total_amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| issued_at | timestamptz / DateTimeField | No | No default |
+| document_id | uuid / ForeignKey | No | Local FK → documents.id; PROTECT |
+| status | varchar(255) / CharField | No | No default |
+| kind | varchar(255) / CharField | No | No default |
+| snapshot | jsonb / JSONField | No | No default |
+
+### `receipt_line_items`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| receipt_id | uuid / ForeignKey | No | Local FK → receipts.id; PROTECT |
+| obligation_id | uuid / ForeignKey | Yes | Local FK → payment_obligations.id; PROTECT |
+| category | varchar(255) / CharField | No | No default |
+| amount | bigint / BigIntegerField | No | No default; nonnegative; strict positivity as applicable |
+| period_start | date / DateField | Yes | No default |
+| period_end_exclusive | date / DateField | Yes | No default |
+
+### `receipt_corrections`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| original_receipt_id | uuid / ForeignKey | No | Local FK → receipts.id; PROTECT |
+| replacement_receipt_id | uuid / ForeignKey | Yes | Local FK → receipts.id; PROTECT |
+| reason | text / TextField | No | No default |
+
+### `import_batches`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| cutover_date | date / DateField | No | No default |
+| source_type | varchar(255) / CharField | No | No default |
+| status | varchar(255) / CharField | No | No default |
+| created_by | uuid / UUIDField | No | UUID reference; owner and validation in cross-service matrix |
+
+### `opening_balances`
+
+| Field | PostgreSQL / Django | Nullable | Default / relationship |
+|---|---|---|---|
+| id | uuid / UUIDField | No | PK; application-generated UUID |
+| created_at | timestamptz / DateTimeField | No | Application creation time |
+| batch_id | uuid / ForeignKey | No | Local FK → import_batches.id; PROTECT |
+| tenancy_id | uuid / ForeignKey | No | Local FK → tenancy_references.tenancy_id; PROTECT |
+| category | varchar(255) / CharField | No | No default |
+| amount | bigint / BigIntegerField | No | No default; signed amount |
+| as_of | date / DateField | No | No default |
+| source_reference | varchar(255) / CharField | Yes | No default |
+
+### Integrity, indexes and lifecycle
+
+Every local FK represents many child rows to one parent; a nullable FK makes the parent association optional. Index foreign keys and choose composite indexes described in the constraints below; avoid duplicating unique-index coverage. No cross-service UUID is a physical foreign key. Application services enforce permissions and history retention; do not cascade-delete financial, contract or audit history.
+
+- Unique external identifiers in each reference table; unique payment_reference, generation_key, receipt_number and one original receipt per payment using a partial unique index WHERE kind = 'ORIGINAL'. Unique (expense_id, apartment_id); unique (batch_id, tenancy_id, category, as_of) is a proposed opening-position guard. Confirm date ranges, positive payments/allocations/reversals, nonzero adjustments and nonnegative obligations; deposit periods may both be null. Obligations for rent/communal periods require both dates and end > start.
+- Generation keys include tenancy, category, coverage and schedule identity, stable across retries and renewal; explicitly reconcile legitimate adjustments. Lock payment, obligations and deposits in deterministic UUID order inside one transaction, validate same-tenancy allocations, net effective amounts and limits, then write allocations, deposit movements, idempotency and outbox. CHECK constraints alone cannot protect multi-row sums. Reversals are positive magnitudes; signed adjustments add to the obligation; reversing an allocation decreases its effective amount. Prevent reversing a payment while unreversed allocations would exceed its remaining funds.
+- Deposit balance = effective receipts minus deductions and refunds, with reversals tied to original transactions; deposit cash is counted once at payment, never as rental profit. Expense allocation is reporting only: proposed deterministic remainder distributes floor(amount/8) to each and one extra FCFA to the first remainder apartments sorted by stable apartment UUID; allocations sum to the original and include vacancies. Property totals count only the original expense.
+- Issued receipt snapshot is immutable and reconciles receipt lines plus unallocated credit to payment; subsequent corrections create traceable replacement records, never another original. Confirmed payment survives receipt/email failure. Detailed import vs cutover opening balances must be reconciled by mutually exclusive coverage per tenancy/category/cutover, guarded transactionally; the exact operator workflow remains open.
+- Index obligations (due_date, tenancy_id), payment (tenancy_id, payment_date), expenses (expense_date, category_id), and receipt/deposit lookup. Timing and settlement statuses are derived, not indexed as mutable stored columns. No stored independently editable balance or profit. Partial-month earned-income allocation and rounding await approval.
+
+Acceptance scenarios: [database tests 6–28 and 38–39](../DATABASE.md#database-acceptance-tests), including concurrent allocations, no duplicate initial obligations, deposit limits and receipt immutability. See the [finance ERD](ERD.md#finance-database). External projection IDs are unique alternate keys; local ForeignKey fields use Django `to_field` to reference them and must not be confused with cross-database FKs.
+> Design specification: implementation choices are proposed unless explicitly identified as approved. No schema has been deployed. Refer to the [ERD reference](ERD.md) and [database overview](../DATABASE.md).
 
 ## Financial database
 
@@ -45,7 +418,7 @@ Maintain only the minimum tenant information needed for financial operations and
 
 Do not replicate national identity information into the Financial Service unless a specific approved requirement makes it necessary.
 
-Define local foreign keys between local reference records and financial records where appropriate.
+The proposed local foreign keys are specified in the field-level dictionary above.
 
 These tables are local projections of Tenancy Service information, not independent authoritative tenant or apartment records.
 
@@ -85,14 +458,14 @@ Principal fields:
 Payment categories:
 
 - RENT
-- COMMUNAL_CHARGE
+  - COMMUNAL_CHARGE
 - SECURITY_DEPOSIT
 
 Billing dates, payment deadlines and coverage periods must remain separate.
 
 Deposit obligations do not need artificial rental coverage periods.
 
-Define appropriate nullability for category-specific fields.
+Coverage dates are nullable for deposits and required together for rental and communal obligations.
 
 #### obligation_adjustments
 
@@ -288,7 +661,7 @@ Available payment credit:
 
 `confirmed payment amount − payment reversals − net effective allocations`
 
-Define exact adjustment and reversal sign conventions.
+The proposed adjustment and reversal sign conventions are specified in the integrity section above.
 
 Distinguish settlement status from timing status.
 
@@ -441,7 +814,7 @@ The original expense is counted only once in property-wide financial reports.
 
 Apartment-level allocations are reporting allocations, not additional cash transactions.
 
-Where a shared expense cannot be divided exactly into whole FCFA amounts, propose a deterministic remainder allocation algorithm.
+The proposed deterministic remainder allocation algorithm is specified in the integrity section above.
 
 Ensure that all allocated amounts sum exactly to the original expense.
 
@@ -550,7 +923,7 @@ An advance payment of 4,500,000 FCFA for six months' rent shall:
 - Appear as cash received on the actual payment date.
 - Be attributed to the appropriate rental coverage periods for earned-income reporting.
 
-Define the reporting treatment of partial calendar months and exact FCFA rounding as detailed accounting design decisions where not already approved.
+Reporting treatment of partial calendar months and exact FCFA rounding remain detailed accounting decisions.
 
 ---
 
@@ -571,7 +944,7 @@ Support:
 - Outstanding balances.
 - Opening financial positions.
 
-Propose appropriate import batch and reconciliation metadata.
+The proposed import_batches and opening_balances records capture cutover and reconciliation metadata.
 
 Distinguish historical records from newly generated records.
 

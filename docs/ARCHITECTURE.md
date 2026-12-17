@@ -569,7 +569,7 @@ Documenso is a separate optional third-party deployment component, not one of th
 
 ## Database architecture
 
-The [database specification](DATABASE.md) is in progress. Approved rules include one primary tenant per tenancy, tenant archival subject to lawful retention, official price history, continuous tenancy identifiers through renewal, and full initial and final partial-month communal charges; the first charge is due on a mid-month move-in date. Four independently owned databases and cross-service UUID references remain the architectural baseline.
+The [database specification](DATABASE.md) documents proposed dictionaries and ERDs. Approved rules include one primary tenant per tenancy, tenant archival subject to lawful retention, official price history, continuous tenancy identifiers through renewal, and full initial and final partial-month communal charges; the first charge is due on a mid-month move-in date. Four independently owned databases and cross-service UUID references remain the architectural baseline.
 
 Use the Database-per-Service pattern.
 
@@ -1355,5 +1355,5 @@ VPS provider, domain, backup provider and policy, Documenso licensing and legal 
 
 ## References
 
-See [ADR-001 through ADR-018](DECISIONS.md) and [SRS v1.0](SRS.md). The next milestone is service-specific database design and ERDs, then detailed API specifications.
+See [architecture and database decision records](DECISIONS.md), [database design](DATABASE.md) and [SRS v1.0](SRS.md). The next milestone is detailed API specifications and inter-service interface design.
 

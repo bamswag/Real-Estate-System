@@ -1,10 +1,16 @@
-# DASSO database design — work in progress
+# DASSO database specification
 
-Version 1.0 draft. The approved business decisions are recorded below; detailed field dictionaries, local foreign-key validation and ERDs remain incomplete. No database has been created.
+Version 1.0 design baseline. Business decisions marked approved are requirements; field layouts, exclusion implementation, and operational mechanisms are proposed designs subject to implementation validation. No physical databases or migrations have been created.
 
 ## Contents
 
-[Identity](database/IDENTITY.md) · [Tenancy](database/TENANCY.md) · [Finance](database/FINANCE.md) · [Notifications](database/NOTIFICATIONS.md) · [Infrastructure](database/SHARED_INFRASTRUCTURE.md) · [Cross-service references](database/CROSS_SERVICE_REFERENCES.md)
+[Identity](database/IDENTITY.md) · [Tenancy](database/TENANCY.md) · [Finance](database/FINANCE.md) · [Notifications](database/NOTIFICATIONS.md) · [Infrastructure](database/SHARED_INFRASTRUCTURE.md) · [Cross-service references](database/CROSS_SERVICE_REFERENCES.md) · [ERDs](database/ERD.md)
+
+## Ownership, migration and financial integrity
+
+Identity owns accounts and authentication; Tenancy owns property, tenant and contractual records; Finance owns obligations, cash transactions, allocations, deposits, expenses and receipts; Notifications owns delivery records. Each service has independent Django migrations, database role and access restricted to its own database. Deploy migrations per owner with tested backup and rollback procedures; do not assume rollback can erase issued financial or legal history. Documenso's storage and credentials are separate from the four core databases.
+
+Finance stores whole FCFA as BIGINT and preserves original records and immutable snapshots. The financial transaction and outbox event commit locally together; cross-service steps are eventually consistent. Forecasts remain clearly labelled and are not seeded as actual transactions. Charge initial rent and deposit at signing, retain the tenancy identifier on renewal and do not recreate initial obligations. For the January 15 example, the January 2027–January 2028 occupancy incurs 13 full calendar-month communal charges, with the first due on move-in and no duplicate charge for a continuous renewal.
 
 ## Approved database architecture
 
@@ -150,7 +156,7 @@ At minimum, document:
 - Notification logical key uniqueness.
 - Background job uniqueness where applicable.
 
-Define database indexes for frequently queried fields, including:
+Index design for frequently queried fields includes:
 
 ### Identity
 
@@ -203,7 +209,7 @@ Document any performance assumptions.
 
 ## Data security and lifecycle management
 
-The database specification shall include:
+Security and lifecycle requirements include:
 
 - Service-specific database roles.
 - Least-privilege permissions.
@@ -232,9 +238,7 @@ Use anonymised or fictional examples throughout the documentation.
 
 ## Database acceptance tests
 
-Document database-level and application-level test scenarios.
-
-Include at least:
+The following planned database-level and application-level tests use fictional data. They have not been implemented.
 
 1. Duplicate apartment reference rejection.
 2. Concurrent overlapping tenancy rejection.
@@ -277,9 +281,23 @@ Include at least:
 39. Separation of advance cash receipts and earned income.
 40. Database persistence after container restarts.
 
-Link each test to the relevant business rules and SRS requirement identifiers where possible.
+Traceability (test numbers refer to the list above):
 
-Do not implement the tests during this documentation task.
+| Tests | SRS references |
+|---|---|
+| 1–4 | FR-PROP-001, BR-007 |
+| 5–7, 12 | FR-CON-001, FR-BILL-001, BR-001, BR-002, BR-005 |
+| 8–9 | FR-BILL-001, BR-002, BR-003 |
+| 10–11 | FR-BILL-001, BR-004 |
+| 13–20 | FR-PAY-001, FR-ALLOC-001 |
+| 21–22, 38 | FR-DEP-001, BR-005 |
+| 23–24 | FR-EXP-001, FR-FIN-001, BR-008 |
+| 25–26 | FR-REC-001 |
+| 27–29 | FR-HIST-001, FR-TEN-001 |
+| 30–34 | NFR-002, FR-NOT-001 |
+| 35–36 | FR-SIGN-001, FR-CON-001 |
+| 37, 40 | NFR-001, NFR-002 |
+| 39 | FR-FIN-001, BR-002 |
 
 ---
 
