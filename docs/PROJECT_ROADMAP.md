@@ -28,7 +28,7 @@
 
 ### 1.1 Planning baseline
 
-The SRS, architecture, database design and API specification have been approved in the project discussion. This plan uses those decisions; it has not independently inspected the actual Codex repository or validated the files that Codex was asked to create. T01 must check the repository's README, SRS, architecture, ADRs, database documentation, OpenAPI and event contracts before implementation. If documents are absent, recover them from the approved prompts and estimate any additional work rather than silently inventing requirements.
+The repository has been inspected: README, SRS, architecture, ADRs and database documentation exist. No API specification, OpenAPI contracts, event schemas or AGENTS.md are present. T01 must track these gaps, recover the original grouping of the 12 API decisions and estimate any additional work without inventing requirements.
 
 - One residential building, eight apartments, one landlord-facing application, no public registration and no permanent tenant accounts.
 - Four independently deployable Django microservices: Identity & Gateway, Property & Tenancy, Finance and Notifications. One PostgreSQL 17 instance with four isolated databases; UUID references across services; no cross-database foreign keys.
@@ -51,7 +51,7 @@ The SRS, architecture, database design and API specification have been approved 
 | UI/UX | No standalone upfront design milestone. Design screens immediately before building them, beginning with the first frontend slice in week 4. A basic framework shell in week 1 is not UI design. |
 | Release confidence | Ambitious baseline, not a guaranteed completion date; re-estimate at each milestone. One engineer cannot work two technical tasks simultaneously. |
 
-**Estimated baseline effort through handover:** 384 hours for the Technical Lead, 94 hours for Asma, including weekly reviews. **Reserved week 15:** 15.5 technical and 4.5 business hours; totals including reserve 399.5 and 98.5 hours respectively. Normal weeks have a small unused capacity allowance; the main contingency is the final week. If major work or external approvals slip, replan the deadline rather than reducing security or testing.
+**Estimated baseline effort through handover:** 384 hours for the Technical Lead, 92 hours for Asma, including weekly reviews. **Reserved week 15:** 15.5 technical and 4.5 business hours; totals including reserve 399.5 and 96.5 hours respectively. Normal weeks have a small unused capacity allowance; the main contingency is the final week. If major work or external approvals slip, replan the deadline rather than reducing security or testing.
 
 If you can sustain only 20 technical hours/week, the same engineering effort would require roughly 19 working weeks before holiday/approval delays; the March date must move. Do not assume Asma is available beyond the stated hours, and confirm her examination schedule. These estimates are not a benchmark of actual development velocity.
 
@@ -63,7 +63,22 @@ If you can sustain only 20 technical hours/week, the same engineering effort wou
 - A date range is a scheduling window, not a promise of working full days. Same-day dependent tasks are sequential handovers: predecessor completed first, then successor. Weekly plan allows flexibility within capacity. Use the earlier dependency cutoff for each task, and do not start dependent work until evidence is available.
 - The task's final column defines its specific deliverable and measurable acceptance condition. A task is done only when that condition **and the applicable common definition of done in section 7** are met. Checkboxes are initially unchecked.
 
+
+**A02 input and handover:** The three historical tenancy contracts (A1, B1 and B2) and `PROPERTY_INFORMATION.pdf`, `PAYMENT_RULES.pdf` and `CONTRACT_REQUIREMENTS.pdf` are supplied in the private business workspace; do not commit them. The nine deliverables are `Contract_A1.docx`, `Contract_A2.docx`, `Contract_A3.docx`, `Contract_A4.docx`, `Contract_B1.docx`, `Contract_B2.docx`, `Contract_B3.docx`, `Contract_B4.docx` and `Contract_Review.docx`. All contracts are French drafts with fictional tenants, not approved for signature. A02 remains unverified and its 16 December deadline has passed; review status jointly. A01 is not a prerequisite. The two recovered hours remain unassigned.
+
 ## 2. Responsibilities and working agreement
+
+The [project chat workflow](WORKFLOW.md) defines six chat responsibilities, the owner approval and independent verification gates, and Git handoffs. This roadmap remains the single authority for planning and live feature status. The dates and unchecked tasks below are planning targets, not feature approvals or proof of completion.
+
+### Feature status and evidence record
+
+Roadmap Organisation maintains one entry per approved or proposed feature here or in the existing feature catalogue below, without creating a competing tracker. Preserve existing task IDs, estimates, dates and historical evidence. For each feature, record the following dimensions independently, using a dated evidence link or “not started”, “pending”, “unknown” or “not applicable” as appropriate. A checkmark in a task row alone does not imply owner acceptance or deployment.
+
+| Feature / ID | Brief and owner approval (UI approval if needed) | Implementation / revision | Tests and independent reviews / environment | Commit / SHA | Push / remote | PR | Merge | Owner acceptance | Deployment | Next action / blockers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| No feature approved under this workflow yet | Not applicable to workflow setup | No product feature started by this setup | Not applicable | Not inferred | Not inferred | Not inferred | Not inferred | Not inferred | Not inferred | Prepare a feature brief when requested |
+
+For subsequent updates, replace the illustrative row with evidence-backed feature entries and retain dated history or links to it. Each authorised commit, push, PR or merge requires the [handoff fields](WORKFLOW.md#git-event-handoff); Roadmap Organisation verifies available GitHub facts before recording them. Separate PR merge, owner acceptance and deployment remain distinct.
 
 | Area | Technical Lead | Asma |
 |---|---|---|
@@ -97,7 +112,7 @@ All dates in December are 2026; January–March are 2027. The deadlines below ar
 
 | Week | Work window / review | Technical Lead assignments | Hours / capacity | Asma assignments | Hours / capacity | Weekly outcome |
 |---|---|---|---:|---|---:|---|
-| 01 | 14 Dec 2026 – 19 Dec 2026 / R01 | T01, T02, T03, T04 | 29.5/30 | A01, A02 | 7.5/8 | Foundation running, reference contracts handed over |
+| 01 | 14 Dec 2026 – 19 Dec 2026 / R01 | T01, T02, T03, T04 | 29.5/30 | A02 | 5.5/8 | Foundation running, reference contracts handed over |
 | 02 | 21 Dec 2026 – 24 Dec 2026 / R02 | T05, T06, T44 | 15.5/16 | A03 | 3.5/4 | Secure browser access and internal service boundary; billing workbook |
 | 03 | 28 Dec 2026 – 31 Dec 2026 / R03 | T07, T08, T45 | 15.5/16 | A04 | 3.5/4 | Reliable jobs/events, audit and property data dictionary |
 | 04 | 04 Jan 2027 – 09 Jan 2027 / R04 | T09, T10, T11 | 29.5/30 | A05, A06 | 7.5/8 | Property/tenant backend, first responsive screens, KPI draft |
@@ -139,10 +154,10 @@ The feature catalogue is grouped by delivery phase. User stories describe user v
 
 | Done / ID | Owner | Priority | Effort (h) | Start | Deadline | Depends on | Work | Deliverable / acceptance criteria |
 |---|---|---|---:|---|---|---|---|---|
-| [ ] A01 | Asma | P0 | 2 | 14 Dec 2026 | 15 Dec 2026 | - | Review business documents and assemble shared facts/uncertainty log | Reference list, eight apartments and unresolved questions captured without repeated requests to Mum. |
+| Cancelled A01 | Asma | — | 0 (originally 2) | 14 Dec 2026 | 15 Dec 2026 | — | Superseded business-information compilation | Use the three supplied business reference PDFs in the private workspace; no active assignment. |
 | [ ] T01 | Lead | P0 | 3 | 14 Dec 2026 | 14 Dec 2026 | - | Check existing repository and approved documents; reconcile gaps | Versioned baseline and issue list; SRS, architecture, database and API contracts agree or gaps are tracked. |
 | [ ] T02 | Lead | P0 | 10 | 14 Dec 2026 | 16 Dec 2026 | T01 | Scaffold four Django services, React shell and Compose environment | Each service starts independently with Python 3.13, Django 5.2, locked dependencies and Node 24 frontend; no detailed UI design yet. |
-| [ ] A02 | Asma | P0 | 5 | 16 Dec 2026 | 19 Dec 2026 | A01 | Draft and check expected French contracts for all eight apartments using fictional details | Eight reference outputs or four type templates with eight completed examples; discrepancies in clauses, descriptions and prices flagged. |
+| [ ] A02 | Asma | P0 | 5 | 16 Dec 2026 | 16 Dec 2026 | Three historical contracts and the three supplied reference PDFs | Prepare eight French reference contracts using fictional tenant details | Contract_A1.docx–Contract_A4.docx, Contract_B1.docx–Contract_B4.docx and Contract_Review.docx; document discrepancies; drafts require review and legal approval. |
 | [ ] T03 | Lead | P0 | 10 | 16 Dec 2026 | 18 Dec 2026 | T02 | Set up PostgreSQL, per-service roles, private networks, Caddy dev routing and environment secrets | Four isolated databases; negative cross-database access test passes; local services reachable only through intended routes. |
 | [ ] T04 | Lead | P0 | 6 | 18 Dec 2026 | 19 Dec 2026 | T03 | Set up GitHub Actions, lint, test and schema checks; issue board | CI runs relevant service tests and OpenAPI/event validation; no secrets or real tenant data committed; issue IDs match roadmap. |
 
@@ -367,7 +382,7 @@ The feature catalogue is grouped by delivery phase. User stories describe user v
 
 | Asma deliverable | Due | Engineering use / deadline | Acceptance before work starts |
 |---|---|---|---|
-| A02 reference contracts | 19 Dec | T13/T14, week 5; T15, week 6 | All eight apartment outputs or equivalent completed examples; no real PII; discrepancies documented |
+| A02 reference contracts | 16 Dec 2026 | T13/T14, week 5; T15, week 6 | Eight named French draft contracts plus Contract_Review.docx; fictional tenants; discrepancies documented; completion unverified |
 | A03 billing workbook | 23 Dec | T44, week 2; T13, week 5; T21, week 8 | Initial/quarterly/deposit/communal figures and mid-month dates independently checked |
 | A04 apartment inventory/data dictionary | 30 Dec | T09, 4 Jan | Structured eight-unit data and required/optional fields; no fabricated attributes |
 | A05 fictional data and opening balance sample | 6 Jan | T46, 11 Jan; T35, 8 Mar | Linked records and reconciliation example |
@@ -517,7 +532,7 @@ Performance targets are proposed for this small workload: core list/detail API r
 | Internal token format, signing, rotation, event ordering, Saga coordination, idempotency retention | Lead | 31 Dec / T45; refine before affected endpoints | Security and reliability blockers for internal service use |
 | Exact native Allauth interfaces and selected release | Lead | 23 Dec / T05 | Authentication integration blocked until verified |
 | Sensitive field encryption, lawful data processing and hosting jurisdiction | Lead (qualified advice if needed), Asma coordinates owner | Technical control before T10; production determination by T38/T52 and A23 | No real tenant data or production launch without required clearance |
-| Final revised French legal template and physical signature process | Asma + landlord approval; Lead implements | Draft A02 by 19 Dec; consolidate A30 by 3 Mar; owner approve by 18 Mar | Use fictional templates until approved; no live new contracts without approval |
+| Final revised French legal template and physical signature process | Asma + landlord approval; Lead implements | Draft A02 by 16 Dec 2026; consolidate A30 by 3 Mar; owner approve by 18 Mar | Use fictional templates until approved; no live new contracts without approval |
 | Deposit deduction accounting and expense remainder policy | Lead + Asma | 9 Feb / T48 | Block ambiguous adjustments/reports, preserve evidence |
 | Communal reminder schedule and recipients | Asma proposes, Lead approves | 24 Feb / A17/T50 | Keep unapproved automation off; confirm launch impact, do not invent intervals |
 | Earned-income allocation and rounding | Lead + Asma | 1 Mar / T51 | Financial analytics must not misrepresent income |
@@ -574,8 +589,8 @@ If owner data is not available by launch, a fictional-data staging release is no
 
 | Deliverable | Owner | Expected reference/location (proposed) |
 |---|---|---|
-| Baseline issue board and source documents | Lead | Private GitHub issues; README/docs and approved contract schemas |
-| Reference contracts for eight flats | Asma | Private shared business folder / `Reference_Contracts/` |
+| Baseline issue board and source documents | Lead | Public GitHub repository issues must not contain confidential information; README/docs and approved technical contract schemas |
+| Reference contracts for eight flats | Asma | Private shared business folder: Contract_A1.docx, Contract_A2.docx, Contract_A3.docx, Contract_A4.docx, Contract_B1.docx, Contract_B2.docx, Contract_B3.docx, Contract_B4.docx and Contract_Review.docx |
 | Billing and payment validation | Asma | `Billing_Validation.xlsx` |
 | Business data dictionary and samples | Asma | `Business_Data.xlsx` (fictional sample tab) |
 | KPI definitions and report examples | Asma | `Financial_KPIs.xlsx` |
@@ -589,7 +604,7 @@ If owner data is not available by launch, a fictional-data staging release is no
 
 ### 10.1 Lightweight GitHub workflow
 
-Use the private repository board with columns **Backlog → Ready → In progress → In review → Blocked → Done**. Create one issue per T/A task (and a recurring review checklist or individual R issues). Copy the ID, feature/story, owner, estimate, deadline, dependencies, deliverable and acceptance criteria. Keep Asma's business files in a private shared folder; issue links must not expose tenant information. Use labels `P0`, `P1`, `identity`, `tenancy`, `finance`, `notifications`, `frontend`, `business`, `security`, `blocked` as appropriate. Assign milestones M1–M8. Use approved solo Git workflow main/feature/fix/docs branches, review own changes with CI and no automatic push without approval.
+Use the project board without confidential information (the repository is public), with columns **Backlog → Ready → In progress → In review → Blocked → Done**. Create one issue per T/A task (and a recurring review checklist or individual R issues). Copy the ID, feature/story, owner, estimate, deadline, dependencies, deliverable and acceptance criteria. Keep Asma's business files in a private shared folder; issue links must not expose tenant information. Use labels `P0`, `P1`, `identity`, `tenancy`, `finance`, `notifications`, `frontend`, `business`, `security`, `blocked` as appropriate. Assign milestones M1–M8. Use approved solo Git workflow main/feature/fix/docs branches, review own changes with CI and no automatic push without approval.
 
 ### 10.2 Weekly review template (30 minutes)
 
@@ -608,7 +623,7 @@ Defects: report issue ID, affected feature, reproduction steps (fictional data),
 ### 10.4 First-week action list
 
 - [ ] Lead: verify Codex documentation and setup T01–T04; confirm 30-hour baseline and reduced holiday availability.
-- [ ] Asma: start A01/A02 using supplied property facts and contracts; no live tenant records in shared development files.
+- [ ] Asma: A01 is cancelled; prepare A02 using three historical contracts and the three supplied reference PDFs in the private workspace. Deadline 16 Dec 2026; completion not verified. No live tenant records in development files.
 - [ ] Both: set up private issue board and shared deliverable folder, agree check-in schedule and confirm deadlines.
 - [ ] Both: confirm any dates unavailable and rebaseline before making commitments to the landlord.
 

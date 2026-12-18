@@ -1111,6 +1111,10 @@ Independent service deployment does not imply infrastructure-level high availabi
 
 ## API architecture
 
+The approved interface baseline is REST contract-first with OpenAPI 3.0.3. Browser calls use the Identity and Gateway service under `/api/v1/`; private service interfaces use `/internal/v1/`. The gateway validates Django Allauth Headless sessions and CSRF, strips untrusted identity headers, and forwards scoped signed credentials; service-to-service requests also use scoped credentials. Tenant links are expiring and purpose-specific, uploads are validated and document downloads are authorized by the owning service.
+
+Use drf-spectacular and Swagger UI for documentation and openapi-typescript for frontend types. Use standardized JSON errors, default pagination of 20 and maximum 100, and idempotency for sensitive and financial actions. Use HTTP polling for jobs, not WebSockets; transitions require explicit lifecycle actions. Financial confirmation and allocations remain atomic in Finance. Outboxes and durable inboxes support versioned HTTP events, at-least-once delivery, retries and deduplication; sagas coordinate cross-service workflows. Event schema definitions and API contracts are not yet present in the repository.
+
 Use:
 
 - Django REST Framework.
@@ -1133,11 +1137,7 @@ Distinguish:
 - External provider webhook endpoints.
 - Tenant-facing purpose-specific endpoints.
 
-Generated frontend TypeScript types may be used to reduce inconsistencies between the frontend and backend.
-
-Do not finalise individual API endpoints or request and response schemas during this documentation task.
-
-The detailed API specification will follow database design.
+Generate frontend TypeScript types with openapi-typescript. The approved general design does not establish individual endpoint or payload schemas; the detailed API specification and machine-readable contracts remain missing.
 
 ---
 
@@ -1231,7 +1231,7 @@ The project is maintained by one developer.
 Use:
 
 - Git.
-- Private GitHub repository.
+- Public GitHub repository; confidential business records, tenant data and secrets must remain outside Git.
 - GitHub Actions.
 - PyCharm.
 - Codex.

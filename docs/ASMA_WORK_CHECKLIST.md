@@ -7,13 +7,13 @@ Asma, your job is to make sure DASSO reflects the property correctly, produces a
 
 ## 1. Master progress checklist
 
-**Progress at creation:** 0/29 assignments verified complete; 29 remaining. **94 hours through handover**, including joint reviews; **4.5 hours reserved** after that. Current milestone: M1 (planned, not started). First deadlines: A01 — 15 Dec; A02 — 19 Dec; A03 — 23 Dec 2026.
+**Progress at creation:** 0/28 active assignments verified complete; 28 active assignments remain. A01 is cancelled. **92 hours through handover**, including joint reviews; **4.5 hours reserved** after that. Current milestone: M1 (planned, not started). A02 was due 16 Dec 2026 and its completion is unverified; A03 is due 23 Dec 2026.
 
 Tick a master item only when its deliverable has been submitted, reviewed and its acceptance criteria met. The task detail is the only definition of work; the master tick is its summary, not another assignment. Blocked tasks stay unchecked. A27 is intentionally absent in the original roadmap; do not renumber the tasks.
 
 ### F01 — Project setup and shared planning
-- [ ] **[A01](#a01) — Review business documents and assemble shared facts/uncertainty log** | Due **15 Dec 2026** | 2 h | P0
-- [ ] **[A02](#a02) — Draft and check expected French contracts for all eight apartments using fictional details** | Due **19 Dec 2026** | 5 h | P0
+- **[A01](#a01) — Cancelled / superseded** | 0 active hours (originally 2 h)
+- [ ] **[A02](#a02) — Reference Contract Preparation** | Due **16 Dec 2026** | 5 h | P0
 
 ### F02 — Account access and internal security
 - [ ] **[A03](#a03) — Validate rental, deposit and communal amounts and payment calendar** | Due **23 Dec 2026** | 3 h | P0
@@ -78,15 +78,15 @@ Tick a master item only when its deliverable has been submitted, reviewed and it
 
 | Item | Baseline |
 |---|---:|
-| Assignments before launch | 28 (87 hours) |
+| Assignments before launch | 27 (85 hours) |
 | Reviews before launch | 14 × 30 minutes = 7 hours |
-| Total through 20 March | 94 hours |
+| Total through 20 March | 92 hours |
 | Contingency | A25 (4 h) + R15 (0.5 h) = 4.5 h |
-| Total including reserve | 98.5 hours |
+| Total including reserve | 96.5 hours |
 | Normal week | 8 h capacity |
 | Holiday weeks 21–24 and 28–31 December | 4 h capacity each |
 
-Hours are focused work, not calendar duration. The 149 numbered steps below are proposed allocations within the original task budgets; they include ordinary checking and submission. Confirm university availability at kickoff. No work planned on Sundays, 25 Dec or 1 Jan. Use flexible blocks around classes, with a 30-minute review on Saturday (Thursday in holiday weeks). The time targets are ambitious, not guaranteed.
+Hours are focused work, not calendar duration. The 144 active numbered steps below are proposed allocations within the original task budgets; they include ordinary checking and submission. Confirm university availability at kickoff. No work planned on Sundays, 25 Dec or 1 Jan. Use flexible blocks around classes, with a 30-minute review on Saturday (Thursday in holiday weeks). The time targets are ambitious, not guaranteed.
 
 **How to use this guide:** open the master list, check this week's row, follow the linked task, submit its output in a private shared folder, and mark any missing input as blocked. Your partner reviews technical feasibility and records decisions. Do not resolve legal, security or accounting policy on your own. Do not contact Mum repeatedly: use the shared facts, consolidate necessary questions, and reserve her time for essential approvals and final acceptance.
 
@@ -94,13 +94,13 @@ Hours are focused work, not calendar duration. The 149 numbered steps below are 
 
 ### Source basis and limits
 
-The exact task titles, IDs, priorities, dates, hours, dependencies and acceptance conditions were extracted from `PROJECT_ROADMAP.md` (v1.0); the handover tracker and review readiness were checked against `PERSONAL_DEVELOPMENT_CHECKLIST.md` (§3 and §5). The uploaded instructions and previously agreed property rules guide the detail. Available A1/B1/B2 DOCX agreement text was checked for rent, apartment descriptions, communal-charge clauses and duplicate article numbering; this is not a legal audit or a full comparison of every clause. The inspection DOC and actual historical records were not reviewed for this checklist. Repository README, SRS, architecture, database/API/decision files and machine-readable contracts were not independently available here. The Lead's T01 must reconcile them before implementation. No live data or repository changes were made. Suggested deliverable names, time subdivisions, examples and flexible work blocks are not new approved policies.
+The task IDs, priorities, dependencies and estimates follow the updated `PROJECT_ROADMAP.md`; the handover tracker and review readiness were checked against `PERSONAL_DEVELOPMENT_CHECKLIST.md` (§3 and §5). The uploaded instructions and previously agreed property rules guide the detail. Available A1/B1/B2 DOCX agreement text was checked for rent, apartment descriptions, communal-charge clauses and duplicate article numbering; this is not a legal audit or a full comparison of every clause. The inspection DOC and actual historical records were not reviewed for this checklist. Repository documentation was inspected for reconciliation; API specification, OpenAPI contracts, event schemas and AGENTS.md are absent. T01 must track the missing artifacts. Actual private agreements and reference PDFs were not inspected. Suggested deliverable names, time subdivisions, examples and flexible work blocks are not new approved policies.
 
 ## 3. Important milestones and deadlines
 
 | Milestone | Date | Your evidence / contribution |
 |---|---|---|
-| M1 Foundation | 19 Dec 2026 | A01 facts, A02 eight reference contracts |
+| M1 Foundation | 19 Dec 2026 | A02 eight reference contracts and review; A01 cancelled |
 | M2 Secure access / event foundation | 31 Dec 2026 | A03 billing and A04 business inventory |
 | M3 Property and tenancy | 30 Jan 2027 | A05–A12 and A26 as scheduled; generated PDF, property and signing reviews |
 | M4 Finance | 20 Feb 2027 | A13–A16, A28–A29; reconciled billing, payments, deposits, expenses and receipt expectations |
@@ -117,7 +117,7 @@ All date windows and weekly totals below match the roadmap. Suggested blocks are
 
 | Week | Dates | Assignments and due dates | Hours / capacity incl. review | Objective | Joint review |
 |---|---|---|---:|---|---|
-| 01 | 14 Dec 2026 – 19 Dec 2026 | [A01](#a01) by 15 Dec 2026; [A02](#a02) by 19 Dec 2026 | 7.5/8 | Foundation running, reference contracts handed over | R01, 19 Dec 2026 |
+| 01 | 14 Dec 2026 – 19 Dec 2026 | [A02](#a02) by 16 Dec 2026 | 5.5/8 | Foundation running, reference contracts handed over | R01, 19 Dec 2026 |
 | 02 | 21 Dec 2026 – 24 Dec 2026 | [A03](#a03) by 23 Dec 2026 | 3.5/4 | Secure browser access and internal service boundary; billing workbook | R02, 24 Dec 2026 |
 | 03 | 28 Dec 2026 – 31 Dec 2026 | [A04](#a04) by 30 Dec 2026 | 3.5/4 | Reliable jobs/events, audit and property data dictionary | R03, 31 Dec 2026 |
 | 04 | 04 Jan 2027 – 09 Jan 2027 | [A05](#a05) by 06 Jan 2027; [A06](#a06) by 09 Jan 2027 | 7.5/8 | Property/tenant backend, first responsive screens, KPI draft | R04, 09 Jan 2027 |
@@ -135,7 +135,7 @@ All date windows and weekly totals below match the roadmap. Suggested blocks are
 
 ### Suggested focus blocks and handovers
 
-- [ ] **R01 — 19 Dec 2026 (30 min).** Week 01: 14–15 Dec: A01 (2 h); 16–19 Dec: A02 (5 h), submit before review. Review submissions, actual hours, outstanding questions, next handovers and blocked work together.
+- [ ] **R01 — 19 Dec 2026 (30 min).** Week 01: A01 cancelled; A02 (5 h) due 16 Dec, review status unverified. Review submissions, actual hours, outstanding questions, next handovers and blocked work together.
 - [ ] **R02 — 24 Dec 2026 (30 min).** Week 02: 21–23 Dec: A03 (3 h); send on 23 Dec before T44 discussion. Review submissions, actual hours, outstanding questions, next handovers and blocked work together.
 - [ ] **R03 — 31 Dec 2026 (30 min).** Week 03: 28–30 Dec: A04 (3 h); submit by 30 Dec. Review submissions, actual hours, outstanding questions, next handovers and blocked work together.
 - [ ] **R04 — 09 Jan 2027 (30 min).** Week 04: 4–6 Jan: A05 (4 h); 6–9 Jan: A06 (3 h), after A05. Review submissions, actual hours, outstanding questions, next handovers and blocked work together.
@@ -159,52 +159,38 @@ Each task has one owner: Asma. P0 = required launch work; P1 = supporting improv
 
 **User story / purpose:** Engineering enabler: establish a repeatable development environment and a shared source of truth.
 
-**Your work window:** 14 Dec 2026 – 19 Dec 2026 | **Effort:** 7 h (reviews counted separately).
+**Your work window:** 16 Dec 2026 | **Effort:** 5 h (review counted separately).
 
 <a id="a01"></a>
 
-#### A01 — Review business documents and assemble shared facts/uncertainty log
+#### A01 — Cancelled / superseded
 
-**Start:** 14 Dec 2026 | **Deadline:** 15 Dec 2026 | **Effort:** 2 h | **Priority:** P0 | **Status:** Not started
-
-**Dependencies (roadmap):** None.  
-**Materials:** Source agreements, approved rent list and property notes.  
-**Purpose:** Reference list, eight apartments and unresolved questions captured without repeated requests to Mum.
-
-**Personal checklist**
-
-- [ ] A01.01 — List the available agreements and property notes, with version/date and apartment reference. (20 min)
-- [ ] A01.02 — Create a row for each of A1–A4 and B1–B4; record the current price and available description. (30 min)
-- [ ] A01.03 — Separate historical contract facts from current owner descriptions; flag contradictions. (25 min)
-- [ ] A01.04 — Record missing information in the uncertainty register, with impact and proposed next step. (25 min)
-- [ ] A01.05 — Send the facts and source list to the Lead; agree which uncertainties actually need approval. (20 min)
-
-**Submit:** `Shared_Facts.xlsx`. Include: Sources, Facts, Issues.  
-**Acceptance / definition of done:** Reference list, eight apartments and unresolved questions captured without repeated requests to Mum. Submit the evidence with source/fictional status, record open defects and obtain Lead review. A blocked required check remains open.  
-**Handover:** T01/T04 baseline review.
+The 2-hour assignment is cancelled. The approved business facts are consolidated in the three supplied reference PDFs in the private business workspace. No A01 subtasks or deliverable are required; the recovered time is unassigned. Retain this identifier for history.
 
 <a id="a02"></a>
 
-#### A02 — Draft and check expected French contracts for all eight apartments using fictional details
+#### A02 — Reference Contract Preparation
 
-**Start:** 16 Dec 2026 | **Deadline:** 19 Dec 2026 | **Effort:** 5 h | **Priority:** P0 | **Status:** Not started
+**Start:** 16 Dec 2026 | **Deadline:** 16 Dec 2026 | **Effort:** 5 h | **Priority:** P0 | **Status:** Not started
 
-**Dependencies (roadmap):** [A01](#a01).  
-**Materials:** A01; historical French agreements; current rent rules.  
-**Purpose:** Eight reference outputs or four type templates with eight completed examples; discrepancies in clauses, descriptions and prices flagged.
+**Dependencies:** Three historical agreements (A1, B1 and B2) and `PROPERTY_INFORMATION.pdf`, `PAYMENT_RULES.pdf`, `CONTRACT_REQUIREMENTS.pdf` in the private business workspace. A01 is cancelled and is not a prerequisite.
+
+**Purpose:** Eight French reference contracts using fictional tenant details and a review document; flag discrepancies and seek legal approval before use.
 
 **Personal checklist**
 
 - [ ] A02.01 — Compare standard clauses across the A1, B1 and B2 examples; mark apartment-specific and tenant-specific fields. (45 min)
 - [ ] A02.02 — Prepare a reusable French reference draft preserving unchanged clauses; flag proposed wording changes rather than granting legal approval. (45 min)
-- [ ] A02.03 — Fill four apartment/price variants from the property facts, keeping unknown details visibly flagged. (60 min)
+- [ ] A02.03 — Apply apartment-specific property descriptions and prices across all eight drafts, keeping unknown details visibly flagged. (60 min)
 - [ ] A02.04 — Create eight named completed examples (A1–A4, B1–B4) using invented names and contact information. (60 min)
 - [ ] A02.05 — Check rent in figures and French words, advance, deposit, separate monthly charge, dates and renewal/termination clauses; compare historical wording. (45 min)
 - [ ] A02.06 — List discrepancies: B2 700,000 vs 750,000 wording, historical communal treatment, duplicate Article 13, equipment or description differences. (30 min)
 - [ ] A02.07 — Submit reference files and a short discrepancy report; mark all outputs draft and not approved for signature. (15 min)
 
-**Submit:** `Reference_Contracts/ + Contract_Review.docx`. Include: One reusable French base; eight completed reference outputs; clause comparison table.  
-**Acceptance / definition of done:** Eight reference outputs or four type templates with eight completed examples; discrepancies in clauses, descriptions and prices flagged. Submit the evidence with source/fictional status, record open defects and obtain Lead review. A blocked required check remains open.  
+**Submit:** `Contract_A1.docx`, `Contract_A2.docx`, `Contract_A3.docx`, `Contract_A4.docx`, `Contract_B1.docx`, `Contract_B2.docx`, `Contract_B3.docx`, `Contract_B4.docx` and `Contract_Review.docx`. Each contract must be a French-language draft using fictional tenant data; keep the documents in the private business workspace.
+
+**Acceptance / definition of done:** All eight named French contracts and Contract_Review.docx are supplied, with fictional tenant data and discrepancies in clauses, descriptions and prices flagged. Submit the evidence with source/fictional status, record open defects and obtain Lead review. A blocked required check remains open.
+
 **Handover:** T13/T14/T15.
 
 ### F02 — Account access and internal security
@@ -249,7 +235,8 @@ Each task has one owner: Asma. P0 = required launch work; P1 = supporting improv
 **Start:** 28 Dec 2026 | **Deadline:** 30 Dec 2026 | **Effort:** 3 h | **Priority:** P0 | **Status:** Not started
 
 **Dependencies (roadmap):** [A03](#a03).  
-**Materials:** A03; A01 property facts and available descriptions.  
+**Materials:** A03 and the supplied property reference PDF and available descriptions.
+
 **Purpose:** Excel with eight units, owner descriptions, facilities, equipment, field definitions and required/optional flags; unknowns marked, not fabricated.
 
 **Personal checklist**
@@ -826,7 +813,8 @@ Each task has one owner: Asma. P0 = required launch work; P1 = supporting improv
 - [ ] A26.02 — Classify which can be resolved together and which genuinely need owner approval. (20 min)
 - [ ] A26.03 — Send short ranked list to Lead with source, proposed answer and impact; keep nonessential questions deferred. (20 min)
 
-**Submit:** `Shared_Facts.xlsx — Issues`. Include: Essential business questions only.  
+**Submit:** `Business_Issues.xlsx`. Include: Essential business questions only.
+
 **Acceptance / definition of done:** One short list for lead review; only essential owner approvals carried to final review. Submit the evidence with source/fictional status, record open defects and obtain Lead review. A blocked required check remains open.  
 **Handover:** T46 follow-up / T38 approval pack.
 
@@ -903,11 +891,11 @@ Each task has one owner: Asma. P0 = required launch work; P1 = supporting improv
 
 Create only the sheets you need. Use the same workbook for later validation instead of starting over. All examples below are fictional unless described as approved current property facts or projections. Keep actual agreements and financial records in an approved private workspace, not source control. Suggested folder: `DASSO_Business/` with `01_Facts`, `02_Contracts`, `03_Finance`, `04_Data`, `05_Reviews`, `06_Handover`. Add version/date to the filename or a cover sheet. No need to create these files now; they are instructions for your assignments.
 
-### 6.1 Shared_Facts.xlsx and Business_Data.xlsx (A01, A04, A26)
+### 6.1 Business_Data.xlsx and issue register (A04, A26; A01 cancelled)
 
 **Sources:** Source ID | Document title | Version/date | Apartment | Current/historical | Notes. Example: S01 | A1 French historical agreement | date to check | A1 | Historical | Compare wording with current facts.
 
-**Apartments** (eight rows): Apartment reference | Type/owner label | Floor/location | Bedrooms | Bathrooms/toilets | Guest toilet | Living room | Kitchen | Storage | Balconies | Terraces | AC units | Water heater | TV | Monthly rent FCFA | Source | Confidence | Notes. Example: B2 | Duplex | Right, exact floors to confirm | 3 | 3 toilets per owner description | 1 | Yes | Yes | Yes | 3 per owner | Unknown | Historical 4 | Historical yes | Historical cabling | 750000 | Current property notes + historic B2 | Needs confirmation for equipment/floors | Historical agreement says 4 balconies. Do not conflate showers and toilets or invent room dimensions.
+**Apartments** (eight rows): Apartment reference | Type/owner label | Floor/location | Bedrooms | Bathrooms/toilets | Guest toilet | Living room | Kitchen | Storage | Balconies | Terraces | AC units | Water heater | TV | Monthly rent FCFA | Source | Confidence | Notes. For B2, record the landlord's description from the supplied property reference; the balcony count and exact floors require verification against that source. Do not infer dimensions or fill unknown specifications.
 
 **Facilities:** Facility | Shared/private | Notes/source | Status. Example: Pool | Shared | Property notes | Confirmed in supplied facts. Include parking (one covered vehicle per occupant as described, open parking), rooftop garden, CCTV, generator, borehole, day/night security, staff toilet, courtyard, office and rooftop service spaces; verify exact wording from property notes. Individual utilities are separate, not included by assumption.
 
@@ -933,11 +921,11 @@ Extend across tenant nationality, identity issue date/place, occupation, phone, 
 
 ### 6.2 Reference_Contracts/ and Contract_Review.docx (A02, A09)
 
-Use a common French draft with standard wording and apartment-specific sections. Save A1.docx through B4.docx, or four reusable type templates with eight completed examples, clearly marked **EXEMPLE FICTIF — NON APPROUVÉ POUR SIGNATURE**. Use fictional tenant names and IDs, dates and contact details. Include the property, apartment specification, tenant/landlord details, start/end dates, rent in figures and words, deposit, communal payment, obligations, notice/renewal, signature blocks and other existing agreement clauses. Never overwrite signed historical agreements.
+Use a common French draft with standard wording and apartment-specific sections. Save the eight required Contract_A1.docx through Contract_A4.docx and Contract_B1.docx through Contract_B4.docx, plus Contract_Review.docx, clearly marked **EXEMPLE FICTIF — NON APPROUVÉ POUR SIGNATURE**. Use fictional tenant names and IDs, dates and contact details. Include the property, apartment specification, tenant/landlord details, start/end dates, rent in figures and words, deposit, communal payment, obligations, notice/renewal, signature blocks and other existing agreement clauses. Never overwrite signed historical agreements.
 
 **Comparison matrix:** Apartment | Reference version | Generated version | Description matches? | Rent/words match? | Advance/deposit correct? | Communal clause correct? | Dates/notice correct? | Clause numbering | Signature/layout | Issue ID | Result.
 
-**Clause review:** Article | Historical wording summary | Proposed new wording or unchanged | Reason | Source | Approval needed. Examples: historical B1 300,000 vs current 350,000; B2 historic 700,000 figures vs 750,000 words in one variant; B2 older four balconies vs current three; duplicated Article 13; older A1/B1 communal collection differs from new separate monthly charge. Flag rather than silently rewriting legal obligations. Historic B2 terms may include communal charge; inspect the exact signed agreement before migration. Typical annual renewal, notice (three months, formal written channel), individual utilities, repainting, insurance, key return, deposit after inspection and other existing clauses should be compared with the original, not reinvented. Do not treat email reminders as formal legal notices or automatic eviction.
+**Clause review:** Article | Historical wording summary | Proposed new wording or unchanged | Reason | Source | Approval needed. Examples: historical B1 300,000 vs current 350,000; B2 historic 700,000 figures vs 750,000 words in one variant; conflicting B2 balcony descriptions; duplicated Article 13; older A1/B1 communal collection differs from new separate monthly charge. Verify the landlord's balcony count from the supplied reference rather than assuming a number. Flag rather than silently rewriting legal obligations. Historic B2 terms may include communal charge; inspect the exact signed agreement before migration. Typical annual renewal, notice (three months, formal written channel), individual utilities, repainting, insurance, key return, deposit after inspection and other existing clauses should be compared with the original, not reinvented. Do not treat email reminders as formal legal notices or automatic eviction.
 
 ### 6.3 Billing_Validation.xlsx (A03, A12, A13, A15)
 
@@ -1072,14 +1060,14 @@ Dates are from the roadmap, not invented. “Lead use” includes formal depende
 
 | Asma task / deadline | Output | Lead use / review and original start date(s) | Explicit dependency from roadmap |
 |---|---|---|---|
-| [A01](#a01) / 15 Dec 2026 | Shared_Facts.xlsx | T01/T04 baseline review; T01: 14 Dec 2026; T04: 18 Dec 2026 | None (review or indirect input) |
-| [A02](#a02) / 19 Dec 2026 | Reference_Contracts/ + Contract_Review.docx | T13/T14/T15; T13: 13 Jan 2027; T14: 16 Jan 2027; T15: 18 Jan 2027 | T13, T14 |
+| [A01](#a01) | Cancelled; use supplied business PDFs | No active handover | None |
+| [A02](#a02) / 16 Dec 2026 | Eight Contract_A1–A4 and Contract_B1–B4 Word files + Contract_Review.docx | T13/T14/T15; T13: 13 Jan 2027; T14: 16 Jan 2027; T15: 18 Jan 2027 | T13, T14 |
 | [A03](#a03) / 23 Dec 2026 | Billing_Validation.xlsx | T44/T13/T21; T44: 23 Dec 2026; T13: 13 Jan 2027; T21: 01 Feb 2027 | T13, T44 |
 | [A04](#a04) / 30 Dec 2026 | Business_Data.xlsx | T09; T09: 04 Jan 2027 | T09 |
 | [A05](#a05) / 06 Jan 2027 | Sample_Data.xlsx | T46/T35; T46: 11 Jan 2027; T35: 08 Mar 2027 | T35, T46 |
 | [A06](#a06) / 09 Jan 2027 | Financial_KPIs.xlsx | T51/T33/T34; T51: 01 Mar 2027; T33: 01 Mar 2027; T34: 03 Mar 2027 | T33, T51 |
 | [A07](#a07) / 13 Jan 2027 | UX_Feedback.docx | T12/T16 usability corrections; T12: 11 Jan 2027; T16: 20 Jan 2027 | None (review or indirect input) |
-| [A26](#a26) / 13 Jan 2027 | Shared_Facts.xlsx — Issues | T46 follow-up / T38 approval pack; T46: 11 Jan 2027; T38: 05 Mar 2027 | None (review or indirect input) |
+| [A26](#a26) / 13 Jan 2027 | Business_Issues.xlsx — Issues | T46 follow-up / T38 approval pack; T46: 11 Jan 2027; T38: 05 Mar 2027 | None (review or indirect input) |
 | [A08](#a08) / 16 Jan 2027 | Business_Tests.xlsx — Property tab | T12 defects; M3; T12: 11 Jan 2027 | None (review or indirect input) |
 | [A10](#a10) / 20 Jan 2027 | Business_Tests.xlsx — Contract cases | T18/T19; T18: 26 Jan 2027; T19: 27 Jan 2027 | T18 |
 | [A09](#a09) / 23 Jan 2027 | Contract_Review.docx — Generated comparison | T15/T16 defects; M3; T15: 18 Jan 2027; T16: 20 Jan 2027 | None (review or indirect input) |
@@ -1102,7 +1090,7 @@ Dates are from the roadmap, not invented. “Lead use” includes formal depende
 | [A24](#a24) / 20 Mar 2027 | Handover_Record.xlsx | T42 reconciliation and acceptance; T42: 19 Mar 2027 | None (review or indirect input) |
 | [A25](#a25) / 27 Mar 2027 | Business_Tests.xlsx — Retest + Handover_Record.xlsx | T43 retest; T43: 22 Mar 2027 | None (review or indirect input) |
 
-**Important:** For review-only links (e.g. A01 → T01/T04, A07 → T12, A09 → T15/T16), the engineering task may already be under way or finished; review feedback is not a prerequisite to start it. Provide useful input as early as available. Use test planning, spreadsheet formulas or outstanding source checks as fallback if a feature is late. Flag actual execution as blocked until the Lead supplies a ready test version. The Lead can work on independent code/tests but must not assume an unresolved business rule.
+**Important:** For review-only links (e.g. A07 → T12, A09 → T15/T16), the engineering task may already be under way or finished; review feedback is not a prerequisite to start it. Provide useful input as early as available. Use test planning, spreadsheet formulas or outstanding source checks as fallback if a feature is late. Flag actual execution as blocked until the Lead supplies a ready test version. The Lead can work on independent code/tests but must not assume an unresolved business rule.
 
 ### Engineering-to-business readiness and tight handovers
 
@@ -1129,7 +1117,7 @@ Dates are from the roadmap, not invented. “Lead use” includes formal depende
 - A20 finishes 10 Mar, while T35 begins 8 Mar; T35 uses A05 as its formal dependency. A20 is the integrated test/reconciliation pack for T37, not a new dependency retroactively imposed on T35.
 - A19 is a five-hour same-day review; A11/A13/A16/A18 also have tight final-day checks. Ask the Lead to provide a stable version and prepared data early; no promise that all defects can be fixed before the same-day milestone.
 - A23 depends on T40 and A22 by 17 Mar; book Mum's essential review in advance, then confirm the gate evidence before the meeting. A24 has only one hour for real-data checks and owner acceptance, which may be insufficient if records are incomplete. Lead must prepare totals and perform the technical import. Extend handover if needed.
-- A02's eight contract examples in five hours and A04's full inventory/dictionary in three hours are especially optimistic; reuse templates and existing facts. A06/A19 analytics and A20/A21 integrated reviews are also tight. If any required result is incomplete, use reserve/replan rather than tick prematurely. No dates or hours were changed.
+- A02's eight contract examples in five hours and A04's full inventory/dictionary in three hours are especially optimistic; reuse templates and existing facts. A06/A19 analytics and A20/A21 integrated reviews are also tight. If any required result is incomplete, use reserve/replan rather than tick prematurely. A02's deadline is 16 Dec 2026 and its five-hour estimate is unchanged; A01's two hours are removed.
 - Weekly planned loads fit the stated capacity arithmetically (usually only 0.5–1.5 h free), but university exams and waiting for the Lead are unverified. Confirm availability, review early, and escalate any delay affecting launch. The contingency week is not for extra features.
 
 ## 9. Business acceptance testing and feature review
@@ -1169,7 +1157,7 @@ Defect severity: **Blocker** = incorrect money/contract, unauthorised exposure, 
 
 ### 10.1 Issues and uncertainties
 
-Use Shared_Facts.xlsx → Issues: Issue ID | Question | Evidence/source | Status | Proposed answer | Impact | Who decides | Due before | Decision/date. Example: I01 | B2 balcony count | historic four vs owner three | Needs verification | use current description for new drafts only | contract accuracy | Asma + Lead; owner approval if needed | A02 | pending. Classifications: Confirmed, Needs verification, Proposed assumption, Requires landlord approval, Requires technical review. Do not repeatedly question Mum; combine essential items in A30/A23. Missing facts stay unknown. Any required unapproved policy stays pending.
+Use the private issue register: Issue ID | Question | Evidence/source | Status | Proposed answer | Impact | Who decides | Due before | Decision/date. Example: I01 | B2 balcony count | conflicting historical and landlord descriptions | Needs verification | check supplied landlord reference | contract accuracy | Asma + Lead; owner approval if needed | A02 | pending. Classifications: Confirmed, Needs verification, Proposed assumption, Requires landlord approval, Requires technical review. Do not repeatedly question Mum; combine essential items in A30/A23. Missing facts stay unknown. Any required unapproved policy stays pending.
 
 ### 10.2 Confidentiality checklist (applies to every task)
 
@@ -1195,12 +1183,12 @@ Use Shared_Facts.xlsx → Issues: Issue ID | Question | Evidence/source | Status
 
 ## 11. Progress and weekly review template
 
-The master list summarises task completion; this table records evidence and status only. Update it at the weekly review. All statuses are unverified / not started at creation. A25 is reserve, not part of the 94 h baseline.
+The master list summarises task completion; this table records evidence and status only. Update it at the weekly review. All statuses are unverified / not started at creation. A25 is reserve, not part of the 92 h baseline.
 
 | Task | Assignment | Deadline | Hours | Status | Evidence / deliverable submitted |
 |---|---|---|---:|---|---|
-| [A01](#a01) | Review business documents and assemble shared facts/uncertainty log | 15 Dec 2026 | 2 | Not started | — |
-| [A02](#a02) | Draft and check expected French contracts for all eight apartments using fictional details | 19 Dec 2026 | 5 | Not started | — |
+| [A01](#a01) | Cancelled / superseded | — | 0 | Cancelled | — |
+| [A02](#a02) | Reference Contract Preparation | 16 Dec 2026 | 5 | Not started / unverified | — |
 | [A03](#a03) | Validate rental, deposit and communal amounts and payment calendar | 23 Dec 2026 | 3 | Not started | — |
 | [A04](#a04) | Prepare apartment inventory and business data dictionary | 30 Dec 2026 | 3 | Not started | — |
 | [A05](#a05) | Prepare fictional tenant, tenancy, payment, deposit and expense records; historical onboarding sample | 06 Jan 2027 | 4 | Not started | — |
@@ -1245,12 +1233,12 @@ The master list summarises task completion; this table records evidence and stat
 
 ## 12. Planning validation and limitations
 
-- Exact 29 business task IDs (A01–A26, A28–A30), dates, titles, priorities, dependencies and parent effort from roadmap preserved; no A27 invented.
-- 149 numbered actionable steps; every step allocation sums exactly to its original parent hours (91 assignment hours including reserve).
-- R01–R15 included (7.5 h). First 14 weeks sum to 94 h; week 15 is 4.5 h; total 98.5 h. Every weekly planned total is within its capacity (8 h normal, 4 h holiday).
+- The original 29 business task IDs remain traceable; A01 is cancelled, leaving 28 active assignments including reserve. A27 remains absent.
+- 144 active numbered steps; active assignment hours total 89 including reserve.
+- R01–R15 included (7.5 h). First 14 weeks sum to 92 h; week 15 is 4.5 h; total 96.5 h. Every weekly planned total is within its capacity (8 h normal, 4 h holiday).
 - All 17 roadmap feature sections shown; Every feature contains only its originally assigned business tasks (no fabricated work). Master checklist appears first and links to individual task anchors.
 - Handover references compared against the personal checklist and explicit reverse dependencies from the roadmap; timing risks are flagged in §8. No technical work assigned to Asma.
-- Work instructions, workbook layouts, examples and subtask durations are proposed planning aids. Neither the actual repository nor personal availability, production data, final legal wording or implementation status has been verified. Actual contracts remain subject to approval. No repository edits, application implementation or new business policies introduced.
+- Work instructions, workbook layouts, examples and subtask durations are proposed planning aids. Personal availability, production data, final legal wording and assignment completion remain unverified. Actual contracts remain subject to approval. This reconciliation changes documentation only.
 
-**Next action on 14 Dec 2026:** Start A01. Confirm you can spare the planned hours with the Lead, receive the available source documents, and create the shared facts/uncertainty workbook. Finish A01 by 15 Dec and move straight to A02.
+**Next action:** Confirm A02's status with the Lead; its 16 Dec 2026 deadline has passed and completion is unverified. Use the supplied private reference PDFs and three historical agreements; A01 remains cancelled.
 

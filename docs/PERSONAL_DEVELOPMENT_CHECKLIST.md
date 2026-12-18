@@ -9,7 +9,7 @@
 
 - Start each day with section 3; follow the linked parent task and its subtasks in section 4. Tick only verified work. Record actual hours, evidence (commit, CI run, test report or restricted approval reference) and blockers.
 - Parent dates, hours, priorities, dependencies and deliverables are copied from the actual roadmap. Subtask hour splits and daily sequencing are proposed planning allocations, not independently validated estimates. Hours include tests and documentation; do not add the verification checklist hours again.
-- Source limitation: the roadmap and supplied checklist brief were available; the private Codex repository and its actual README/SRS/architecture/database/API/ADR/schema files could not be identified or inspected. T01 must verify these and reconcile differences before implementation. Requirement family references below are indicative, not verified exact SRS IDs. No repository files were modified and no implementation is verified.
+- Repository reconciliation found README, SRS, architecture, ADR and database documentation; docs/API.md, supporting API docs, OpenAPI contracts, event schemas and AGENTS.md are missing. T01 must track these gaps and recover the precise grouping of the 12 prior API decisions. No application implementation is verified.
 - Follow the four-service architecture, private databases, REST/outbox/inbox, approved stack and business rules in the roadmap. UI/UX starts at T11 and accompanies each frontend slice. No live Documenso, payment gateways, permanent tenant accounts or other excluded scope.
 - Work one technical task at a time. If a dependency slips, work on independent tests, mocks, documentation or security; record blocked behaviour and replan jointly. Never invent missing financial or contractual rules.
 - Keep evidence private; use fictional data until release gates pass. Do not put tenant PII, secrets, signed agreements or recovery codes in Git/issues.
@@ -70,7 +70,7 @@ Daily entries are sequential work blocks, not simultaneous assignments. Some day
 
 **Objective:** Foundation running, reference contracts handed over. **Hours / capacity:** 29.5/30. **Tasks:** [T01](#t01), [T02](#t02), [T03](#t03), [T04](#t04).
 
-**Asma handovers/reviews:** A01 (15 Dec 2026): Review business documents and assemble shared facts/uncertainty log; A02 (19 Dec 2026): Draft and check expected French contracts for all eight apartments using fictional details.
+**Asma handovers/reviews:** A01 is cancelled. A02 (16 Dec 2026): eight named French reference contract drafts and Contract_Review.docx using fictional tenant data; completion unverified. Source PDFs and historical contracts remain in the private business workspace.
 
 | Date | Sequential work blocks (hours) | Total |
 |---|---|---:|
@@ -346,7 +346,7 @@ All parent tasks are owned by the Technical Lead. All statuses are initially **N
 **Indicative SRS families:** NFR-MAIN, NFR-SEC  
 **Technical window:** 14 Dec 2026 – 19 Dec 2026; **29 h**.  
 **External dependencies:** None.  
-**Business inputs/reviews:** A01, A02.
+**Business inputs/reviews:** A02 and the three supplied private business reference PDFs; A01 cancelled.
 
 <a id="t01"></a>
 #### T01 — Check existing repository and approved documents; reconcile gaps
@@ -360,7 +360,7 @@ All parent tasks are owned by the Technical Lead. All statuses are initially **N
 - [ ] T01.01 — Inventory README, SRS, architecture, ADR, database, API, OpenAPI and event files. (0.75 h)
 - [ ] T01.02 — Compare each against approved roadmap and record missing or contradictory requirements. (0.75 h)
 - [ ] T01.03 — Record repository baseline and check for committed secrets or real tenant information. (0.75 h)
-- [ ] T01.04 — Create a prioritised gap register with owners and evidence links. (0.75 h)
+- [ ] T01.04 — Create a prioritised gap register with owners and evidence links, including absent docs/API.md, API supporting documentation, OpenAPI contracts, event schemas and AGENTS.md, the unrecovered original 12-decision grouping, and SRS statements treating generated frontend types as merely recommended and the GitHub repository as private. (0.75 h)
 
 **Deliverable and acceptance:** Versioned baseline and issue list; SRS, architecture, database and API contracts agree or gaps are tracked.
 
@@ -1611,8 +1611,8 @@ Asma owns the following deliverables, not the Technical Lead. Review by the depe
 
 | ID | Due | Expected deliverable / acceptance | Lead use / review | Fallback while waiting |
 |---|---|---|---|---|
-| A01 | 15 Dec 2026 | Reference list, eight apartments and unresolved questions captured without repeated requests to Mum. | T01/T04 baseline review | Independent implementation/tests with fictional data; hold affected business behaviour. |
-| A02 | 19 Dec 2026 | Eight reference outputs or four type templates with eight completed examples; discrepancies in clauses, descriptions and prices flagged. | T13/T14/T15 | Independent implementation/tests with fictional data; hold affected business behaviour. |
+| A01 | Cancelled | Superseded by three supplied business reference PDFs. | No active handover | Keep inputs in the private business workspace. |
+| A02 | 16 Dec 2026 | Contract_A1.docx–Contract_A4.docx, Contract_B1.docx–Contract_B4.docx and Contract_Review.docx; French drafts with fictional tenants; completion unverified. | T13/T14/T15 | Independent implementation/tests with fictional data; hold affected business behaviour. |
 | A03 | 23 Dec 2026 | Excel for all eight units with signing, quarterly, partial month, renewal and payment split examples; flag same-month turnover and month-end ambiguities. | T44/T13/T21 | Independent implementation/tests with fictional data; hold affected business behaviour. |
 | A04 | 30 Dec 2026 | Excel with eight units, owner descriptions, facilities, equipment, field definitions and required/optional flags; unknowns marked, not fabricated. | T09 | Independent implementation/tests with fictional data; hold affected business behaviour. |
 | A05 | 06 Jan 2027 | Linked sample workbook with realistic cases, no real PII, opening balance examples and mandatory/optional review. | T46/T35 | Independent implementation/tests with fictional data; hold affected business behaviour. |
@@ -1793,7 +1793,7 @@ The roadmap is capacity-constrained. T05 (8 h for auth/MFA), T07 (9 h for event/
 | Internal token format, signing, rotation, event ordering, Saga coordination, idempotency retention | Lead | 31 Dec / T45; refine before affected endpoints | Security and reliability blockers for internal service use |
 | Exact native Allauth interfaces and selected release | Lead | 23 Dec / T05 | Authentication integration blocked until verified |
 | Sensitive field encryption, lawful data processing and hosting jurisdiction | Lead (qualified advice if needed), Asma coordinates owner | Technical control before T10; production determination by T38/T52 and A23 | No real tenant data or production launch without required clearance |
-| Final revised French legal template and physical signature process | Asma + landlord approval; Lead implements | Draft A02 by 19 Dec; consolidate A30 by 3 Mar; owner approve by 18 Mar | Use fictional templates until approved; no live new contracts without approval |
+| Final revised French legal template and physical signature process | Asma + landlord approval; Lead implements | Draft A02 by 16 Dec 2026; consolidate A30 by 3 Mar; owner approve by 18 Mar | Use fictional templates until approved; no live new contracts without approval |
 | Deposit deduction accounting and expense remainder policy | Lead + Asma | 9 Feb / T48 | Block ambiguous adjustments/reports, preserve evidence |
 | Communal reminder schedule and recipients | Asma proposes, Lead approves | 24 Feb / A17/T50 | Keep unapproved automation off; confirm launch impact, do not invent intervals |
 | Earned-income allocation and rounding | Lead + Asma | 1 Mar / T51 | Financial analytics must not misrepresent income |
@@ -1833,5 +1833,5 @@ The roadmap is capacity-constrained. T05 (8 h for auth/MFA), T07 (9 h for event/
 
 ### 8.4 Repository integration
 
-Place this file at `docs/PERSONAL_DEVELOPMENT_CHECKLIST.md`. Add `[Personal development checklist](docs/PERSONAL_DEVELOPMENT_CHECKLIST.md)` to root README.md and `[Personal development checklist](PERSONAL_DEVELOPMENT_CHECKLIST.md)` to docs/PROJECT_ROADMAP.md. These edits are not performed here because the actual repository was not available. Keep the roadmap as the schedule authority.
+This checklist is linked from the root README. Keep the roadmap as the schedule authority.
 

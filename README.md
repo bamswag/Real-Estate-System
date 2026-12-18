@@ -2,11 +2,22 @@
 
 ## Project status
 
-Requirements gathering and architectural planning. This private project is being developed by one developer for Résidence DASSO in Bali, Douala, Cameroon. No application has been scaffolded. Requirements describe intended behaviour, not existing functionality. Approved technology selections remain subject to production and legal validation where stated.
+Requirements gathering and architectural planning. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. No application has been scaffolded. Requirements describe intended behaviour, not existing functionality. Approved technology selections remain subject to production and legal validation where stated.
 
 ## Table of contents
 
 The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md), [architecture decisions](docs/DECISIONS.md) and [database specification](docs/DATABASE.md) are the project design baselines. The database design is proposed and has not been implemented.
+
+### Documentation index
+
+- [Software requirements](docs/SRS.md), [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), and [database design](docs/DATABASE.md).
+- [Database ERDs](docs/database/ERD.md), [identity](docs/database/IDENTITY.md), [tenancy](docs/database/TENANCY.md), [finance](docs/database/FINANCE.md), [notifications](docs/database/NOTIFICATIONS.md), [shared infrastructure](docs/database/SHARED_INFRASTRUCTURE.md), and [cross-service references](docs/database/CROSS_SERVICE_REFERENCES.md).
+- [Project roadmap](docs/PROJECT_ROADMAP.md), [technical checklist](docs/PERSONAL_DEVELOPMENT_CHECKLIST.md), and [Asma's business checklist](docs/ASMA_WORK_CHECKLIST.md).
+- [Project chat workflow](docs/WORKFLOW.md) and [agent instructions](AGENTS.md).
+
+Missing artifacts: `docs/API.md`, supporting API documentation, OpenAPI contracts, event schemas and `AGENTS.md`. Their absence does not invalidate the approved high-level API choices; T01 must track the gaps before implementation.
+
+Known SRS drift outside this reconciliation's edit scope: the SRS describes frontend API type generation as recommended and the GitHub repository as private. The latest approved API baseline selects openapi-typescript, and the repository is now public.
 
 - [Project overview](#project-overview)
 - [Property information](#property-information)
@@ -34,7 +45,7 @@ The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md),
 
 DASSO is a private, bilingual real estate property management web application being developed for the landlord of Résidence DASSO, a residential apartment building located in Bali, Douala, Cameroon.
 
-The primary purpose of the application is to automate the creation, electronic signing and management of tenancy agreements.
+The primary purpose is to automate the creation, physical signing workflow and management of tenancy agreements. Electronic signing is selected but remains gated for production until legal and technical approval.
 
 The application will also centralise property and tenant information, track rental payments, manage communal charges, record expenses, automate payment reminders and visualise the financial performance of the property.
 
@@ -908,7 +919,7 @@ Proposed VPS sizing:
 
 These are initial sizing estimates, not benchmarked requirements.
 
-Prefer a private GitHub repository.
+The GitHub repository is public by owner request. Keep business records, tenant data and secrets out of Git and use a separate private workspace for confidential material.
 
 Do not invent a GitHub remote URL, deployment domain or production credentials.
 
@@ -1141,9 +1152,9 @@ Follow maintainable software engineering practices.
 - Enforce authentication and permissions at the backend.
 - Provide consistent validation errors.
 - Document endpoints and request/response schemas.
-- drf-spectacular, OpenAPI and Swagger UI are approved; generated frontend API types are recommended.
+- Use contract-first OpenAPI 3.0.3, drf-spectacular, Swagger UI and openapi-typescript. Public API routes use `/api/v1/`; internal interfaces use `/internal/v1/`. Standardize JSON errors, paginate at 20 by default (maximum 100), use idempotency for sensitive and financial operations, and use HTTP polling and explicit lifecycle actions. Detailed schemas and contracts remain missing.
 
-The final API design will be completed separately.
+The approved API baseline is recorded; detailed endpoint and event schemas still need to be documented.
 
 ---
 
@@ -1396,7 +1407,7 @@ Use structured application logs, Docker log rotation, internal background job mo
 
 ## Licensing and ownership
 
-The project is intended to be private. Licensing and ownership arrangements have not yet been finalised; no open-source licence is assigned.
+The application is intended for private use, while the source repository is public. Licensing and ownership arrangements have not yet been finalised; no open-source licence is assigned.
 
 ## Project maintenance and future Codex sessions
 
